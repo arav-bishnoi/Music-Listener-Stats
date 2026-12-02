@@ -228,9 +228,9 @@ This project aims to answer the following business questions:
 
 ## Project Status
 
-- [ ] Data Preparation
-- [ ] Descriptive Statistics
-- [ ] Exploratory Data Analysis
+- [x] Data Preparation
+- [x] Descriptive Statistics
+- [x] Exploratory Data Analysis
 - [ ] Probability and Sampling
 - [ ] Hypothesis Testing
 - [ ] A/B Test Evaluation
