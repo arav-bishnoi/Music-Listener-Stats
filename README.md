@@ -231,20 +231,125 @@ This project aims to answer the following business questions:
 - [x] Data Preparation
 - [x] Descriptive Statistics
 - [x] Exploratory Data Analysis
-- [ ] Probability and Sampling
-- [ ] Hypothesis Testing
-- [ ] A/B Test Evaluation
-- [ ] Regression Modelling
-- [ ] Regularization and Learning Curves
-- [ ] Classification Modelling
-- [ ] Model Evaluation and Comparison
-- [ ] Time Series Analysis
-- [ ] Business Insights and Recommendations
-- [ ] Final Documentation
+- [x] Probability and Sampling
+- [x] Hypothesis Testing
+- [x] A/B Test Evaluation
+- [x] Regression Modelling
+- [x] Regularization and Learning Curves
+- [x] Classification Modelling
+- [x] Model Evaluation and Comparison
+- [x] Time Series Analysis
+- [x] Business Insights and Recommendations
+- [x] Final Documentation
 
-## Results and Key Findings
+## Results & Key Findings
 
-To be updated upon completion of the analysis and model evaluation.
+### 1. Listener Behaviour & Engagement
+
+- The average monthly listening time was **666.05 minutes**, with a median of 657 minutes.
+- Monthly listening time exhibited a slightly right-skewed distribution.
+- Users listening for at least **790 minutes/month** were identified as highly engaged listeners, while those exceeding or reaching **916 minutes/month** were classified as power listeners.
+- Weekly listening sessions showed the strongest positive correlation with monthly listening time (**r = 0.72**).
+- Ad interactions exhibited a negative correlation of −0.51 with listening time, which weakened to −0.13 when analyzing Free users exclusively, suggesting subscription-related confounding.
+
+### 2. A/B Testing & Recommendation System
+
+The new Discover Weekly recommendation model demonstrated a statistically significant improvement in listener engagement.
+
+| Metric | Control Group | Test Group |
+|---|---:|---:|
+| Average monthly listening time | 612.99 min | 715.90 min |
+| Premium conversion rate | 13.42% | 24.16% |
+
+**Key outcomes:**
+
+- **16.79%** increase in average monthly listening time.
+- **10.74 percentage-point** increase in Premium conversion rate.
+- **80.05%** relative improvement in Premium conversions.
+- Both listening engagement and Premium conversion differences were statistically significant (p < 0.001).
+
+These findings support the effectiveness of the new recommendation model, assuming valid experimental randomization.
+
+### 3. Regression Model Performance
+
+Linear Regression, Ridge Regression and Lasso Regression were evaluated to predict monthly listening minutes.
+
+| Model | Test R² | Test MAE |
+|---|---:|---:|
+| Linear Regression | 0.7091 | 78.76 min |
+| Ridge Regression | 0.7091 | 78.76 min |
+| Lasso Regression | 0.7089 | 78.74 min |
+
+**Best model: Linear Regression**
+
+- **RMSE:** 98.07 minutes
+- **MAE:** 78.76 minutes
+- **R²:** 0.7091
+- **RMSE reduction over baseline:** 46.08%
+
+The model explained approximately 71% of the variance in monthly listening time.
+
+Regularization provided no meaningful performance improvement, making ordinary Linear Regression the preferred model due to its simplicity and interpretability.
+
+VIF analysis found no substantial multicollinearity among the selected predictors.
+
+### 4. Premium Conversion Classification
+
+Classification models were trained on 2,262 initially Free users, of whom 428 converted to Premium, representing an overall conversion rate of 18.92%.
+
+| Model | Mean Cross-Validation ROC-AUC |
+|---|---:|
+| Balanced Logistic Regression | **0.6315** |
+| K-Nearest Neighbors | 0.5589 |
+| Decision Tree | 0.5056 |
+| Depth-Restricted Decision Tree | 0.5561 |
+
+Balanced Logistic Regression achieved the strongest cross-validation ROC-AUC.
+
+**Logistic Regression — Held-out test performance:**
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 53.42% |
+| Precision | 19.21% |
+| Recall | 45.35% |
+| F1-score | 0.2699 |
+| ROC-AUC | 0.5166 |
+
+The classification analysis revealed significant challenges associated with class imbalance, limited predictive signal and model generalization.
+
+Although Logistic Regression was selected as the preferred candidate for further investigation, none of the evaluated classifiers demonstrated sufficient predictive performance for production deployment.
+
+### 5. Time Series Analysis
+
+Daily streaming activity was analyzed across 120 days, from January 1 to April 30, 2026.
+
+| Metric | Observed Change |
+|---|---:|
+| Weekend vs. weekday streaming | ~38% higher |
+| Post-rollout daily streaming minutes | +15.35% |
+| Post-rollout daily active users | +10.87% |
+| Post-rollout minutes per active user | +4.10% |
+
+- Saturday recorded the highest average streaming activity.
+- Average daily streaming minutes increased from approximately 2.096 million before the recommendation model rollout to 2.418 million afterward.
+- Both active-user growth and increased individual listening contributed to the observed aggregate growth.
+- The time series findings were directionally consistent with the A/B testing results, although the observational comparison cannot independently establish causation.
+
+### 6. Business Recommendations
+
+- Continue monitoring the performance of the new recommendation system following its rollout.
+- Use percentile-based listener segmentation to develop personalized engagement and retention strategies.
+- Optimize infrastructure capacity around higher weekend streaming demand.
+- Track individual listening engagement alongside aggregate streaming growth.
+- Investigate more informative pre-conversion features before deploying Premium conversion prediction models.
+- Validate proposed promotional and retention strategies through controlled experiments.
+
+### Overall Conclusion
+
+The analysis demonstrates how descriptive statistics, hypothesis testing, supervised machine learning and time series analysis can be combined to evaluate recommendation systems, understand listener behaviour and support data-driven business decisions.
+
+While the recommendation model demonstrated statistically significant improvements in engagement and Premium conversions, the classification experiments highlighted the importance of honest model evaluation, appropriate performance metrics and recognizing the limitations of available data.
 
 ## Disclaimer
 
